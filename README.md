@@ -21,6 +21,20 @@ VITE_ACCESS_TOKEN=<Access Token>
 
 You can find your Sendbird App ID on the [Sendbird Dashboard](https://dashboard.sendbird.com).
 
+### Allow the sample to connect
+New Sendbird applications block the following by default. Turn on what you need in a **test application**.
+
+In the [Sendbird Dashboard](https://dashboard.sendbird.com), select your application, go to **Settings > Application > Security**, and change:
+
+1. **Access token permission**: to log in with only a user ID, remove `VITE_ACCESS_TOKEN` from `.env` and select **Read & Write**. You don't need this if you set an access token.
+2. **Access control list**: turn on **Allow retrieving user list**, so the sample can show users to invite.
+
+Select **Save** in each section.
+
+A user who has been issued a token always needs it, so to log in without a token, use a user ID that has none.
+
+> **Warning**: With these settings, anyone who has your application ID can log in as any user who has no token, and can list your users. Don't use them in production. Select **Deny login**, turn off **Allow retrieving user list**, and authenticate users with a token.
+
 ## Build with Claude Code or Codex
 
 The [Sendbird Client Plugin](https://tools.docs.sendbird.com/plugins/client) is Sendbird's official plugin for Claude Code and Codex. It adds Sendbird Chat, UIKit, and Calls (1-to-1 voice and video calls) to iOS, Android, React, and React Native apps, writing code from Sendbird documentation and the Sendbird SDK installed in your project. Its source is at [sendbird/sendbird-client-plugin](https://github.com/sendbird/sendbird-client-plugin).
